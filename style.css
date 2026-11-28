@@ -1,23 +1,52 @@
+:root {
+  --background: #171522;
+  --surface: #282238;
+  --surface-light: #40304f;
+  --lavender: #bfa1d9;
+  --pink: #e8a0c8;
+  --gold: #c6a36a;
+  --cream: #f2ebdd;
+  --muted: #c7bbd0;
+}
+
 #website-title {
-  color: rgb(77, 51, 69);
+  color: var(--lavender);
   font-size: 30px;
-  font-family: "Times New Roman", Times, serif;
+  font-family: Georgia, serif;
+}
+body {
+  background-color: var(--background);
+  color: var(--cream);
+  margin: 0;
+  font-family: Georgia, serif;
+}
+header {
+  padding: 15px 20px;
+}
+
+header h1 {
+  color: var(--lavender);
 }
 
 nav {
-  background-color: rgb(77, 51, 69);
-  padding: 15px;
+  background-color: var(--surface);
+  padding: 18px;
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 25 px;
+  gap: 30px;
   flex-wrap: wrap;
+  border-bottom: 1px solid var(--surface-light);
 }
 
 nav a {
-  color: white;
+  color: var(--cream);
   text-decoration: none;
-  margin-right: 20px;
+  transition: color 0.5s ease;
+}
+
+nav a:hover {
+  color: var(--pink);
 }
 
 main {
@@ -34,12 +63,30 @@ section {
 }
 
 .movie-card {
-  background-color: #f5edf2;
+  background-color: var(--surface);
+  color: var(--cream);
   padding: 20px;
-
-  border-radius: 10px;
-  min-width: 0;
+  border-radius: 16px;
+  border: 1px solid var(--surface-light);
   flex: 1 1 250px;
+  min-width: 0;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.movie-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 22px rgba(191, 161, 217, 0.15);
+}
+
+.movie-card h3 {
+  color: var(--lavender);
+}
+
+.movie-card p {
+  color: var(--muted);
 }
 
 section ul {
@@ -50,9 +97,11 @@ section ul {
   flex-wrap: wrap;
 }
 section li {
-  background-color: #f5edf2;
+  background-color: var(--surface);
+  color: var(--cream);
   padding: 10px 20px;
   border-radius: 20px;
+  border: 1px solid var(--surface-light);
 }
 
 .movie-card img {
@@ -64,33 +113,41 @@ section li {
 }
 
 aside {
-  background-color: #f5edf2;
+  background-color: var(--surface);
+  color: var(--cream);
   padding: 20px;
   margin-top: 25px;
   border-radius: 15px;
+  border: 1px solid var(--surface-light);
 }
 
 footer {
-  background-color: rgb(60, 29, 51);
-  color: white;
+  background-color: var(--surface);
+  color: var(--muted);
   text-align: center;
   padding: 20px;
   margin-top: 30px;
+  border-top: 1px solid var(--surface-light);
 }
 
 form {
-  background-color: #f5edf2;
+  background-color: var(--surface);
+  color: var(--cream);
   padding: 25px;
   border-radius: 15px;
   max-width: 500px;
+  border: 1px solid var(--surface-light);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
 
 form input,
 form select {
   padding: 10px;
-  border: 1px solid #d8c4d0;
+  border: 1px solid var(--surface-light);
   border-radius: 8px;
   font-size: 15px;
+  background-color: var(--background);
+  color: var(--cream);
 }
 
 form input[type="email"],
@@ -101,12 +158,13 @@ form input[type="text"] {
 }
 
 form button {
-  background-color: rgb(78, 27, 63);
-  color: white;
+  background-color: var(--pink);
+  color: var(--background);
   border: none;
   padding: 10px 20px;
   border-radius: 8px;
   cursor: pointer;
+  transition: background-color 0.3s ease;
 }
 
 form label {
@@ -119,12 +177,44 @@ form select {
 }
 
 form button:hover {
-  background-color: #6b3b5d;
+  background-color: var(--lavender);
 }
 
-.account-form {
-  background-color: #f5edf2;
-  padding: 25px;
-  border-radius: 15px;
-  max-width: 500px;
+.movie-description {
+  display: none;
+}
+/* per tableta */
+@media (max-width: 770px) {
+  nav {
+    gap: 15px;
+  }
+  .movie-container {
+    gap: 15px;
+  }
+  .movie-card {
+    flex: 1 1 300px;
+  }
+}
+/* per telefona */
+@media (max-width: 480px) {
+  nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+  main {
+    padding: 10px;
+  }
+  .movie-container {
+    flex-direction: column;
+  }
+  .movie-card {
+    width: 100%;
+  }
+  .movie-card img {
+    height: 220px;
+  }
+  form {
+    width: 100%;
+    box-sizing: border-box;
+  }
 }

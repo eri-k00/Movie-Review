@@ -26,3 +26,18 @@ if (searchInput) {
     }
   });
 }
+const readMoreButtons = document.querySelectorAll(".read-more-btn");
+
+readMoreButtons.forEach(function (button) {
+  button.addEventListener("click", function () {
+    const description = button.previousElementSibling;
+
+    if (description.style.display === "none") {
+      description.style.display = "block";
+      button.textContent = "Read Less";
+    } else {
+      description.style.display = "none";
+      button.textContent = "Read More";
+    }
+  });
+});
