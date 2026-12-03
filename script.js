@@ -41,3 +41,68 @@ readMoreButtons.forEach(function (button) {
     }
   });
 });
+
+// Movie slider
+
+const movies = [
+  {
+    title: "The Odyssey",
+    description: "A fantasy action movie about war in ancient Greece.",
+    image: "images/TheOdyssey.jpg",
+    alt: "The Odyssey movie poster",
+  },
+  {
+    title: "100 Days of Deception",
+    description: "A Korean historical spy-romance series set in 1932.",
+    image: "images/100Days.jpg",
+    alt: "100 Days of Deception poster",
+  },
+  {
+    title: "Spider-Man: Brand New Day",
+    description: "A superhero action movie about Peter Parker.",
+    image: "images/SpiderMan.jpg",
+    alt: "Spider-Man movie poster",
+  },
+  {
+    title: "The Blue Road",
+    description: "A Korean-Japanese crime thriller series.",
+    image: "images/TheBlueRoad.jpg",
+    alt: "The Blue Road movie poster",
+  },
+];
+
+const slideImage = document.querySelector("#slideImage");
+const slideTitle = document.querySelector("#slideTitle");
+const slideDescription = document.querySelector("#slideDescription");
+
+const nextButton = document.querySelector("#nextMovie");
+const previousButton = document.querySelector("#previousMovie");
+
+let currentMovie = 0;
+
+function showMovie() {
+  slideImage.src = movies[currentMovie].image;
+  slideImage.alt = movies[currentMovie].alt;
+  slideTitle.textContent = movies[currentMovie].title;
+  slideDescription.textContent = movies[currentMovie].description;
+}
+
+nextButton.addEventListener("click", function () {
+  currentMovie++;
+
+  if (currentMovie >= movies.length) {
+    currentMovie = 0;
+  }
+
+  showMovie();
+});
+
+previousButton.addEventListener("click", function () {
+  currentMovie--;
+
+  if (currentMovie < 0) {
+    currentMovie = movies.length - 1;
+  }
+
+  showMovie();
+});
