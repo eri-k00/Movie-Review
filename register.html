@@ -27,23 +27,26 @@
 
         <form class="account-form">
           <label for="name">Full Name:</label>
-          <input type="text" id="name" name="name" />
+          <input type="text" id="name" name="name" required />
 
           <br /><br />
 
           <label for="email">Email:</label>
-          <input type="email" id="email" name="email" />
+          <input type="email" id="email" name="email" required />
 
           <br /><br />
 
           <label for="password">Password:</label>
-          <input type="password" id="password" name="password" />
+          <input type="password" id="password" name="password" required />
 
           <br /><br />
 
           <label for="genre">Favorite Genre:</label>
 
           <select id="genre" name="genre">
+            <option value="" disabled selected>
+              Select your favorite genre
+            </option>
             <option value="fantasy">Fantasy</option>
             <option value="romance">Romance</option>
             <option value="action">Action</option>
@@ -63,7 +66,13 @@
 
           <p>How often do you watch movies?</p>
 
-          <input type="radio" id="daily" name="watching" value="daily" />
+          <input
+            type="radio"
+            id="daily"
+            name="watching"
+            value="daily"
+            required
+          />
           <label for="daily">Daily</label>
 
           <input type="radio" id="weekly" name="watching" value="weekly" />
@@ -79,7 +88,7 @@
 
           <br /><br />
 
-          <input type="checkbox" id="terms" name="terms" />
+          <input type="checkbox" id="terms" name="terms" required />
           <label for="terms">I agree to the terms and conditions.</label>
 
           <br /><br />
@@ -88,5 +97,9 @@
         </form>
       </section>
     </main>
+    <footer>
+      <p>Made with love by MoewView</p>
+      <p>&copy; 2026 MoeowView. All rights reserved</p>
+    </footer>
   </body>
 </html>
