@@ -26,7 +26,7 @@ if (searchInput) {
     }
   });
 }
-const readMoreButtons = document.querySelectorAll(".read-more-btn");
+const readMoreButtons = document.querySelectorAll(".readmore-button");
 
 readMoreButtons.forEach(function (button) {
   button.addEventListener("click", function () {
