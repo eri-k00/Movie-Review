@@ -43,6 +43,7 @@ nav a {
   color: var(--cream);
   text-decoration: none;
   transition: color 0.5s ease;
+  padding: 5px;
 }
 
 nav a:hover {
@@ -183,58 +184,6 @@ form button:hover {
 .movie-description {
   display: none;
 }
-/* per tableta */
-@media (max-width: 770px) {
-  nav {
-    gap: 15px;
-  }
-  .movie-container {
-    gap: 15px;
-  }
-  .movie-card {
-    flex: 1 1 300px;
-  }
-}
-/* per telefona */
-@media (max-width: 480px) {
-  nav {
-    flex-direction: column;
-    gap: 10px;
-  }
-  main {
-    padding: 10px;
-  }
-  .movie-container {
-    flex-direction: column;
-  }
-  .movie-card {
-    width: 100%;
-  }
-  .movie-card img {
-    height: 220px;
-  }
-  form {
-    width: 100%;
-    box-sizing: border-box;
-  }
-  .movie-slider {
-    padding: 15px;
-  }
-
-  .slide {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .slide img {
-    width: 150px;
-    height: 220px;
-  }
-
-  .movie-slider {
-    gap: 10px;
-  }
-}
 .movie-slider {
   background-color: var(--surface);
   border: 1px solid var(--surface-light);
@@ -292,4 +241,58 @@ form button:hover {
 .movie-slider button:hover {
   background-color: var(--lavender);
   transform: scale(1.1);
+}
+
+/* per tableta */
+@media (max-width: 770px) {
+  nav {
+    gap: 15px;
+  }
+  .movie-container {
+    gap: 15px;
+  }
+  .movie-card {
+    flex: 1 1 300px;
+  }
+}
+/* per telefona */
+@media (max-width: 480px) {
+  nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+  main {
+    padding: 10px;
+  }
+  .movie-container {
+    flex-direction: column;
+  }
+  .movie-card {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .movie-card img {
+    height: 220px;
+  }
+  form {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .movie-slider {
+    padding: 15px;
+  }
+
+  .slide {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .slide img {
+    width: 150px;
+    height: 220px;
+  }
+
+  .movie-slider {
+    gap: 10px;
+  }
 }

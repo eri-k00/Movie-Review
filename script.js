@@ -32,7 +32,7 @@ readMoreButtons.forEach(function (button) {
   button.addEventListener("click", function () {
     const description = button.previousElementSibling;
 
-    if (description.style.display === "none") {
+    if (getComputedStyle(description).display === "none") {
       description.style.display = "block";
       button.textContent = "Read Less";
     } else {
@@ -87,22 +87,30 @@ function showMovie() {
   slideDescription.textContent = movies[currentMovie].description;
 }
 
-nextButton.addEventListener("click", function () {
-  currentMovie++;
+if (
+  slideImage &&
+  slideTitle &&
+  slideDescription &&
+  nextButton &&
+  previousButton
+) {
+  nextButton.addEventListener("click", function () {
+    currentMovie++;
 
-  if (currentMovie >= movies.length) {
-    currentMovie = 0;
-  }
+    if (currentMovie >= movies.length) {
+      currentMovie = 0;
+    }
 
-  showMovie();
-});
+    showMovie();
+  });
 
-previousButton.addEventListener("click", function () {
-  currentMovie--;
+  previousButton.addEventListener("click", function () {
+    currentMovie--;
 
-  if (currentMovie < 0) {
-    currentMovie = movies.length - 1;
-  }
+    if (currentMovie < 0) {
+      currentMovie = movies.length - 1;
+    }
 
-  showMovie();
-});
+    showMovie();
+  });
+}
