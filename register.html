@@ -4,12 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Register | MeowView</title>
-    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="styles.css/style.css" />
   </head>
 
   <body>
-    <header>
+    <header class="site-header">
       <h1>MeowView 🐾</h1>
+      <div class="theme-control">
+        <label for="themeToggle"> ☀️ Light mode </label>
+        <input type="checkbox" id="themeToggle" />
+      </div>
     </header>
 
     <nav>
@@ -25,20 +29,20 @@
       <section>
         <h2>Create an Account 🔐</h2>
 
-        <form class="account-form">
+        <form class="account-form" id="registerForm">
           <label for="name">Full Name:</label>
           <input type="text" id="name" name="name" required />
-
+          <small id="nameError"></small>
           <br /><br />
 
           <label for="email">Email:</label>
-          <input type="email" id="email" name="email" required />
-
+          <input type="text" id="email" name="email" required />
+          <small id="emailError"></small>
           <br /><br />
 
           <label for="password">Password:</label>
           <input type="password" id="password" name="password" required />
-
+          <small id="passwordError"></small>
           <br /><br />
 
           <label for="genre">Favorite Genre:</label>
@@ -94,6 +98,7 @@
           <br /><br />
 
           <button type="submit">Create Account</button>
+          <p id="successMessage"></p>
         </form>
       </section>
     </main>
@@ -101,5 +106,6 @@
       <p>Made with love by MeowView</p>
       <p>&copy; 2026 MeowView. All rights reserved</p>
     </footer>
+    <script src="javascript.js/script.js"></script>
   </body>
 </html>

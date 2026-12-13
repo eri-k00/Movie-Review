@@ -114,3 +114,48 @@ if (
     showMovie();
   });
 }
+//regexi
+
+const registerForm = document.getElementById("registerForm");
+
+if (registerForm) {
+  registerForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    document.getElementById("nameError").textContent = "";
+    document.getElementById("emailError").textContent = "";
+    document.getElementById("passwordError").textContent = "";
+    document.getElementById("successMessage").textContent = "";
+
+    let kaGabime = false;
+
+    if (!/^[A-Za-zËëÇç ]{3,}$/.test(name)) {
+      document.getElementById("nameError").textContent =
+        "Name must contain at least 3 letters.";
+      kaGabime = true;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      document.getElementById("emailError").textContent =
+        "Email address is not valid.";
+      kaGabime = true;
+    }
+
+    if (!/^.{8,}$/.test(password)) {
+      document.getElementById("passwordError").textContent =
+        "Password must contain at least 8 characters.";
+      kaGabime = true;
+    }
+
+    if (!kaGabime) {
+      document.getElementById("successMessage").textContent =
+        "Registration successful!";
+
+      registerForm.reset();
+    }
+  });
+}

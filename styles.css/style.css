@@ -184,6 +184,7 @@ form button:hover {
 .movie-description {
   display: none;
 }
+/*slideri*/
 .movie-slider {
   background-color: var(--surface);
   border: 1px solid var(--surface-light);
@@ -295,4 +296,27 @@ form button:hover {
   .movie-slider {
     gap: 10px;
   }
+}
+
+/* light mode per website*/
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+}
+
+.site-header h1 {
+  margin: 0;
+}
+
+.theme-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-control label {
+  cursor: pointer;
+  color: var(--cream);
 }
