@@ -9,11 +9,6 @@
   --muted: #c7bbd0;
 }
 
-#website-title {
-  color: var(--lavender);
-  font-size: 30px;
-  font-family: Georgia, serif;
-}
 body {
   background-color: var(--background);
   color: var(--cream);
