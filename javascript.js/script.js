@@ -159,3 +159,7 @@ if (registerForm) {
     }
   });
 }
+const themeToggle = document.getElementById("themeToggle");
+themeToggle.addEventListener("change", function () {
+  document.body.classList.toggle("light", themeToggle.checked);
+});

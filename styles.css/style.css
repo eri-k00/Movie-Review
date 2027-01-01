@@ -315,3 +315,13 @@ form button:hover {
   cursor: pointer;
   color: var(--cream);
 }
+body.light {
+  --background: #faf5fb;
+  --surface: #ffffff;
+  --surface-light: #dccbe6;
+  --lavender: #6f4a94;
+  --pink: #a83279;
+  --gold: #85622a;
+  --cream: #2b2138;
+  --muted: #5c4f68;
+}
